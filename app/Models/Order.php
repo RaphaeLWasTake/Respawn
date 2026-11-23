@@ -7,7 +7,26 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Order extends Model
 {
-    protected $fillable = ['game', 'package', 'player_id', 'amount', 'payment_method', 'status'];
+    protected $fillable = [
+        'user_id',
+        'game',
+        'package',
+        'player_id',
+        'server',
+        'email',
+        'original_amount',
+        'discount_amount',
+        'tax_amount',
+        'amount',
+        'transaction_id',
+        'payment_method',
+        'status',
+        'stock_reserved',
+    ];
+
+    protected $casts = [
+        'stock_reserved' => 'boolean',
+    ];
 
     public function user(): BelongsTo
     {

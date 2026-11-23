@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -44,10 +45,51 @@ class DatabaseSeeder extends Seeder
             ['Honkai: Star Rail', 'Express Supply Pass', '801234567', 79000, 'QRIS', 'Menunggu pembayaran'],
         ];
         foreach ($orders as $index => [$game, $package, $playerId, $amount, $method, $status]) {
-            DB::table('orders')->updateOrInsert(
-                ['game' => $game, 'player_id' => $playerId],
-                ['user_id' => $demoUsers[$index % $demoUsers->count()]->id, 'package' => $package, 'amount' => $amount, 'payment_method' => $method, 'status' => $status, 'created_at' => now()->subMinutes(($index + 1) * 11), 'updated_at' => now()]
-            );
+            DB::transaction(function () use ($demoUsers, $index, $game, $package, $playerId, $amount, $method, $status): void {
+                $user = $demoUsers[$index % $demoUsers->count()];
+                $orderId = DB::table('orders')->where('game', $game)->where('player_id', $playerId)->value('id');
+
+                if (! $orderId) {
+                    $orderId = DB::table('orders')->insertGetId([
+                        'user_id' => $user->id,
+                        'game' => $game,
+                        'package' => $package,
+                        'player_id' => $playerId,
+                        'email' => $user->email,
+                        'original_amount' => $amount,
+                        'amount' => $amount,
+                        'transaction_id' => 'TRX-'.strtoupper(Str::uuid()->toString()),
+                        'payment_method' => $method,
+                        'status' => $status,
+                        'stock_reserved' => false,
+                        'created_at' => now()->subMinutes(($index + 1) * 11),
+                        'updated_at' => now(),
+                    ]);
+                }
+
+                $order = DB::table('orders')->where('id', $orderId)->first();
+                if (! $order->transaction_id || ! $order->email) {
+                    DB::table('orders')->where('id', $orderId)->update([
+                        'transaction_id' => $order->transaction_id ?: 'TRX-'.strtoupper(Str::uuid()->toString()),
+                        'email' => $order->email ?: $user->email,
+                        'original_amount' => $order->original_amount ?: $order->amount,
+                    ]);
+                }
+
+                if (! $order->stock_reserved) {
+                    $packageId = DB::table('game_packages')
+                        ->join('games', 'games.id', '=', 'game_packages.game_id')
+                        ->where('games.name', $game)
+                        ->where('game_packages.name', $package)
+                        ->value('game_packages.id');
+
+                    if ($packageId) {
+                        DB::table('game_packages')->where('id', $packageId)->where('stock', '>', 0)->decrement('stock');
+                    }
+
+                    DB::table('orders')->where('id', $orderId)->update(['stock_reserved' => true]);
+                }
+            });
         }
 
         $ticketSamples = [

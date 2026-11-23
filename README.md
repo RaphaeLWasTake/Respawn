@@ -92,6 +92,12 @@ Jalankan migrasi database dengan `php artisan migrate`. Route yang memerlukan lo
 
 Saat membuat game, kirim data game (`name`, `slug`, `genre`, `icon`, `image`, `tag`, `color`, `currency`, `id_label`, `region`) dan opsional array `packages` berisi `name`, `amount`, `price`, serta `stock`. Opsi top-up dan stok disimpan di database dan digunakan oleh katalog serta proses pesanan.
 
+## Deploy ke Vercel
+
+Aplikasi Laravel ini dijalankan sebagai container FrankenPHP, bukan sebagai situs statis dengan output `dist`. File `Dockerfile.vercel`, `Caddyfile`, dan `vercel.json` mengatur runtime Laravel serta build aset Vite.
+
+Jika project Vercel yang sudah ada masih memakai framework preset statis, ubah preset-nya menjadi **Container** (atau jalankan `vercel project update --framework container --yes`), lalu deploy ulang. Atur `APP_KEY` dan kredensial database MySQL di **Project Settings > Environment Variables**. Jangan masukkan `.env` ke image atau repository. Untuk sesi/cache yang harus bertahan antar-request atau instance, gunakan penyimpanan eksternal yang sesuai; filesystem container bersifat sementara.
+
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

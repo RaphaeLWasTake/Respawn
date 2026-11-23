@@ -1,0 +1,202 @@
+:root {
+    --bg: #0b1220;
+    --panel: #121e32;
+    --panel-2: #1a2942;
+    --line: #2b3d5b;
+    --muted: #a3afc3;
+    --lime: #ef5967;
+    --lime-dark: #d64252;
+    --white: #f3f6fc;
+    --orange: #f08a82;
+    --blue: #70a0ff;
+}
+
+body,
+.topbar,
+.auth-panel {
+    background: var(--bg);
+}
+
+.topbar {
+    border-color: #223451;
+}
+
+.brand-mark,
+.button-primary {
+    background: var(--lime);
+    color: #fff;
+}
+
+.button-primary:hover {
+    background: #ff7180;
+}
+
+.button-dark,
+.floating-chip {
+    background: #1b2b45;
+    border-color: #354a6b;
+}
+
+.hero-card-main {
+    border-color: #354968;
+    background: linear-gradient(145deg, #21324e, #111b2e);
+}
+
+.hero-card-back {
+    color: #e4ecfc;
+    background: linear-gradient(145deg, #263d63, #14233b);
+}
+
+.hero-card-back > span {
+    color: #ff6a78;
+}
+
+.hero-emblem {
+    color: #eff4ff;
+    text-shadow: 0 0 45px #70a0ff80;
+    background: radial-gradient(ellipse, #70a0ff38, transparent 66%);
+}
+
+.hero-emblem .hero-game-logo {
+    display: block;
+    width: 92%;
+    height: 88%;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.hero-glow {
+    background: #ef59672b;
+}
+
+.gradient-text {
+    background-image: linear-gradient(100deg, #ff6876 5%, #e8edfa 53%, #70a0ff);
+}
+
+.trust-strip,
+.footer {
+    border-color: #263750;
+}
+
+.game-card,
+.game-meta,
+.checkout-card,
+.aside-card,
+.help-card,
+.support-card,
+.support-history,
+.admin-panel,
+.member-strip {
+    background-color: var(--panel);
+    border-color: var(--line);
+}
+
+.game-card:hover,
+.package-option:hover {
+    border-color: #628ce0;
+}
+
+.game-meta,
+.package-option,
+.payment-option,
+.auth-form-wrap input:not([type=checkbox]),
+.support-card input,
+.support-card textarea,
+.reply-form textarea,
+.input-row input {
+    background-color: #172640;
+}
+
+.welcome-banner,
+.bottom-cta {
+    border-color: #2b4265;
+    background: radial-gradient(ellipse at 90% 0, #ef59671c, transparent 40%), linear-gradient(110deg, #1a2b47, #121e32);
+}
+
+.auth-visual {
+    background: radial-gradient(ellipse at 50% 80%, #4777c72b, transparent 55%), #111d32;
+}
+
+.game-detail-hero {
+    background-color: #14213a;
+    border-color: #2d4265;
+}
+
+.game-art,
+.game-detail-art {
+    background-color: #14213a;
+}
+
+.hero-proof .avatars i:nth-child(4),
+.preview-game,
+.cta-icon,
+.support-icon {
+    background-color: #ef59671c;
+}
+
+.hero-proof .avatars i:nth-child(4) {
+    color: #fff;
+}
+
+.hero-proof > div span,
+.game-genre,
+.step-heading p,
+.summary-line,
+.empty-state {
+    color: #a3afc3;
+}
+
+.hero-card-bottom strong,
+.package-amount,
+.summary-line strong,
+.summary-total {
+    color: #f3f6fc;
+}
+
+.detail-benefits {
+    color: #c6d5f1;
+}
+
+.role-pill {
+    border-color: #ef596740;
+    background: #ef596714;
+}
+
+.input-row input:focus,
+.auth-form-wrap input:focus,
+.support-card input:focus,
+.support-card textarea:focus,
+.reply-form textarea:focus {
+    border-color: var(--blue);
+}
+
+.ticket-reply,
+.existing-reply {
+    background: #70a0ff12;
+    border-left-color: var(--blue);
+}
+
+.ticket-reply strong,
+.existing-reply strong {
+    color: #9abaff;
+}
+
+.game-card:hover {
+    border-color: #628ce0;
+}
+
+@media (max-width: 600px) {
+    .hero-art {
+        min-height: 280px;
+        transform: scale(.74);
+        margin: 0 -28px -12px;
+    }
+
+    .orbit-one {
+        width: 400px;
+    }
+
+    .orbit-two {
+        width: 330px;
+    }
+}

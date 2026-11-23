@@ -2,10 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Models\Game;
 use App\Models\AuditLog;
+use App\Models\Game;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class AuditLogTest extends TestCase
@@ -101,6 +102,7 @@ class AuditLogTest extends TestCase
 
     public function test_web_order_creation_is_written_to_the_audit_database(): void
     {
+        Mail::fake();
         $user = User::create([
             'name' => 'Web Player',
             'username' => 'web-player',
@@ -110,13 +112,15 @@ class AuditLogTest extends TestCase
         ]);
         $game = Game::where('slug', 'free-fire')->firstOrFail();
 
-        $this->actingAs($user)->post(route('orders.store', $game->slug), [
+        $response = $this->actingAs($user)->post(route('orders.store', $game->slug), [
             'player_id' => '1234567890',
+            'email' => $user->email,
             'package' => 0,
             'payment_method' => 'QRIS',
-        ])->assertRedirect(route('game.show', $game->slug));
+        ])->assertRedirect();
 
         $order = $user->orders()->latest()->firstOrFail();
+        $this->assertStringContainsString($order->transaction_id, $response->headers->get('Location'));
         $this->assertDatabaseHas('audit_logs', [
             'action' => 'order.created',
             'actor_user_id' => $user->id,

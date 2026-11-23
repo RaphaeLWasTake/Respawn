@@ -16,6 +16,9 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertStatus(200)
+            ->assertSee('images/respawn-icon.svg')
+            ->assertSee('css/respawn-theme.css')
+            ->assertSee('hero-game-logo');
     }
 }
