@@ -92,11 +92,25 @@ Jalankan migrasi database dengan `php artisan migrate`. Route yang memerlukan lo
 
 Saat membuat game, kirim data game (`name`, `slug`, `genre`, `icon`, `image`, `tag`, `color`, `currency`, `id_label`, `region`) dan opsional array `packages` berisi `name`, `amount`, `price`, serta `stock`. Opsi top-up dan stok disimpan di database dan digunakan oleh katalog serta proses pesanan.
 
+### Audit perubahan database (MySQL/MariaDB)
+
+File `database/triggers/mysql_audit_triggers.sql` membuat tabel `database_audit_logs` serta trigger `INSERT`, `UPDATE`, dan `DELETE` untuk tabel `users`, `games`, `game_packages`, `orders`, dan `support_tickets`. Jalankan file setelah migrasi aplikasi dengan memilih database aplikasi yang benar, misalnya:
+
+```powershell
+Get-Content database\triggers\mysql_audit_triggers.sql | mysql -u <database_user> -p <database_name>
+```
+
+Trigger mencatat akun database (`CURRENT_USER()`), ID record, waktu, dan snapshot terpilih. Field password/token dan isi tiket tidak dicatat. Untuk aplikasi dengan koneksi database terpisah, trigger hanya mencatat perubahan pada database tempat trigger dipasang; data audit ini terpisah dari tabel `audit_logs` Laravel. Jangan berikan hak `UPDATE`/`DELETE` pada tabel audit ke akun aplikasi kecuali diperlukan untuk retensi.
+
 ## Deploy ke Vercel
 
 Aplikasi Laravel ini dijalankan sebagai container FrankenPHP, bukan sebagai situs statis dengan output `dist`. File `Dockerfile.vercel`, `Caddyfile`, dan `vercel.json` mengatur runtime Laravel serta build aset Vite.
 
-Jika project Vercel yang sudah ada masih memakai framework preset statis, ubah preset-nya menjadi **Container** (atau jalankan `vercel project update --framework container --yes`), lalu deploy ulang. Atur `APP_KEY` dan kredensial database MySQL di **Project Settings > Environment Variables**. Jangan masukkan `.env` ke image atau repository. Untuk sesi/cache yang harus bertahan antar-request atau instance, gunakan penyimpanan eksternal yang sesuai; filesystem container bersifat sementara.
+Jika project Vercel yang sudah ada masih memakai framework preset statis, ubah preset-nya menjadi **Container** (atau jalankan `vercel project update --framework container --yes`), lalu deploy ulang. Atur `APP_KEY`, `APP_URL` dengan URL `https://` produksi, `SESSION_SECURE_COOKIE=true`, dan kredensial database MySQL di **Project Settings > Environment Variables**. TLS diterminasi oleh Vercel; jangan paksa cookie secure pada localhost HTTP. Jangan masukkan `.env` ke image atau repository. Untuk sesi/cache yang harus bertahan antar-request atau instance, gunakan penyimpanan eksternal yang sesuai; filesystem container bersifat sementara.
+
+### Content Security Policy (CSP)
+
+Middleware `SecurityHeaders` mengirim `Content-Security-Policy-Report-Only` untuk memantau pelanggaran tanpa memblokir resource. Buka DevTools browser dan periksa tab Console setelah mencoba beranda, login/daftar, halaman game, pembayaran, dashboard, dan audit log. Policy mengizinkan font Google yang digunakan layout, sementara inline `<script>`, `<style>`, dan atribut `style` akan muncul sebagai pelanggaran untuk ditinjau. Pindahkan inline script/style ke file Vite atau gunakan nonce/hash sebelum mengaktifkan enforcement; jangan menambahkan `'unsafe-inline'` hanya untuk menyembunyikan laporan. Setelah semua halaman diuji di staging HTTPS dan pelanggaran yang sah ditangani, ganti header `Content-Security-Policy-Report-Only` menjadi `Content-Security-Policy` pada `app/Http/Middleware/SecurityHeaders.php`. Tambahkan HSTS hanya setelah domain selalu tersedia lewat HTTPS dan seluruh subdomain yang tercakup juga siap.
 
 ## License
 

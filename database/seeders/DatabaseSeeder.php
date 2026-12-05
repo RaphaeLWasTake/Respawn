@@ -13,6 +13,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        if (app()->environment('production')) {
+            throw new \RuntimeException('DatabaseSeeder contains demo accounts and must not run in production.');
+        }
+
         User::firstOrCreate(['email' => 'admin@respawn.id'], [
             'name' => 'Respawn Admin',
             'username' => 'admin',
