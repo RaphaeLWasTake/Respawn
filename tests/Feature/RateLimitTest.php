@@ -37,11 +37,13 @@ class RateLimitTest extends TestCase
             ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
             ->assertHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
-        $policy = $response->headers->get('Content-Security-Policy-Report-Only');
+        $policy = $response->headers->get('Content-Security-Policy');
         $this->assertIsString($policy);
         $this->assertStringContainsString("default-src 'self'", $policy);
+        $this->assertStringContainsString("script-src 'self'", $policy);
         $this->assertStringContainsString('https://fonts.googleapis.com', $policy);
         $this->assertStringContainsString('https://fonts.gstatic.com', $policy);
-        $response->assertHeaderMissing('Content-Security-Policy');
+        $this->assertStringNotContainsString("'unsafe-inline'", $policy);
+        $response->assertHeaderMissing('Content-Security-Policy-Report-Only');
     }
 }

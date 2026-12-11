@@ -10,7 +10,7 @@
 <label class="check-row"><input type="checkbox" name="remember"> Ingat saya di perangkat ini</label>
 <button class="button button-primary button-full button-large">Masuk ke akun <span>↗</span></button>
 </form>
-<div class="auth-note" style="justify-content:center;margin:20px 0 12px">atau masuk dengan</div>
+<div class="auth-note auth-provider-divider">atau masuk dengan</div>
 @include('partials.google-auth-button', ['label' => 'Masuk dengan Google'])
 <div class="auth-note"><span>◈</span> Data akunmu terlindungi dengan aman.</div></div></div></section>
 @endsection

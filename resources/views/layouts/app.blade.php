@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/game-logos.css') }}">
     <link rel="stylesheet" href="{{ asset('css/respawn-theme.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/csp-compliance.css') }}">
 </head>
 <body>
     <header class="topbar">
@@ -37,5 +38,6 @@
     </header>
     <main>@yield('content')</main>
     <footer class="footer"><a class="brand footer-brand" href="{{ route('home') }}"><span class="brand-mark">R</span> respawn<span class="brand-dot">.</span></a><span>One tap closer to your next win.</span><span>© {{ now()->year }} Respawn Store</span></footer>
+    @yield('scripts')
 </body>
 </html>

@@ -11,7 +11,7 @@
 <label>Password</label><input type="password" name="password" placeholder="Minimal 8 karakter" required autocomplete="new-password">
 <label>Ulangi password</label><input type="password" name="password_confirmation" placeholder="Ketik ulang password" required autocomplete="new-password">
 <button class="button button-primary button-full button-large">Buat akun gratis <span>↗</span></button>
-</form><div class="auth-note" style="justify-content:center;margin:20px 0 12px">atau daftar dengan</div>
+</form><div class="auth-note auth-provider-divider">atau daftar dengan</div>
 @include('partials.google-auth-button', ['label' => 'Daftar dengan Google'])
 <div class="auth-note"><span>◈</span> Pendaftaran otomatis membuat akun dengan role user.</div></div></div></section>
 @endsection

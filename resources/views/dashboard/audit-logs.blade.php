@@ -1,17 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Riwayat audit — Respawn')
 @section('content')
-<style>
-    .audit-panel .panel-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
-    .audit-filter{display:flex;align-items:end;gap:8px;flex-wrap:wrap}
-    .audit-filter label{display:grid;gap:5px;color:#a8a8b2;font-size:9px}
-    .audit-filter select{min-height:36px;padding:0 10px;border:1px solid #35353c;border-radius:6px;background:#18181c;color:#eee;font-size:10px}
-    .audit-panel td:nth-child(5){white-space:normal;min-width:135px}
-    .audit-panel details summary{color:#c8fa62;cursor:pointer;font-size:9px}
-    .audit-panel pre{max-width:320px;max-height:180px;overflow:auto;white-space:pre-wrap;color:#c4c4cb;font-size:9px}
-    .audit-pagination{padding-top:16px}
-    @media(max-width:600px){.audit-filter{width:100%}.audit-filter select{max-width:150px}.audit-panel .panel-heading{align-items:flex-start}}
-</style>
 <section class="dashboard-shell">
     <div class="admin-head">
         <div>
